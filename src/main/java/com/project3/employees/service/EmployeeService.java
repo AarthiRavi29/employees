@@ -8,8 +8,8 @@ import java.util.List;
 public interface EmployeeService {
 
     List<Employee> findAll();
-    Employee findById(int Id);
+    Employee findById(long Id);
     Employee save(EmployeeRequest employeeRequest);
-    Employee update(int Id, EmployeeRequest employeeRequest);
-    void delete(int Id);
+    Employee update(long Id, EmployeeRequest employeeRequest);
+    void deleteById(long Id);
 }

@@ -11,7 +11,7 @@ import java.util.List;
 @Repository
 public class EmployeeeDaoJpaImpl implements EmployeeDAO{
 
-   private final EntityManager entityManager;
+  /* private final EntityManager entityManager;
   @Autowired
     public EmployeeeDaoJpaImpl(EntityManager theEntityManager){
         entityManager = theEntityManager;
@@ -43,5 +43,5 @@ public class EmployeeeDaoJpaImpl implements EmployeeDAO{
     public void delete(int Id) {
     Employee dropEmp = entityManager.find(Employee.class,Id);
     entityManager.remove(dropEmp);
-    }
+    }*/
 }

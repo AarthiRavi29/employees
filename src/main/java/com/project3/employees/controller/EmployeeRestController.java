@@ -11,8 +11,10 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
-@Tag(name = "Emploee Rest API", description = "operation related to employees service")
+@Tag(name = "Employees Rest API", description = "operation related to employees service")
 @RequestMapping("/api/employees")
 public class EmployeeRestController {
 
@@ -28,9 +30,14 @@ public class EmployeeRestController {
 
         return  employeeService.findAll();
     }*/
+    @Operation(summary = "get the list of employee", description ="retrive all the employees in DB")
+    @GetMapping
+    public ResponseEntity<List<Employee>> findAll(){
+        return new ResponseEntity<>(employeeService.findAll(),HttpStatus.OK);
+    }
     @Operation(summary = "get the employee for respective ID", description = "retrive the respective employee")
     @GetMapping("/{Id}")
-    public ResponseEntity<Employee> findById(@PathVariable @Min(value = 1) int Id) {
+    public ResponseEntity<Employee> findById(@PathVariable @Min(value = 1) long Id) {
         return new  ResponseEntity<>(employeeService.findById(Id),HttpStatus.OK);
     }
     @Operation(summary = "Create a new Employee", description = "create a new employee with given detail")
@@ -42,13 +49,13 @@ public class EmployeeRestController {
     @Operation(summary = "Update the Employee", description = "update the given details for current employee")
     @ResponseStatus(HttpStatus.OK)
     @PutMapping("/update/{Id}")
-    public Employee update(@PathVariable @Min(value = 1) int Id,@Valid @RequestBody EmployeeRequest employeeRequest){
+    public Employee update(@PathVariable @Min(value = 1) long Id,@Valid @RequestBody EmployeeRequest employeeRequest){
         return  employeeService.update(Id, employeeRequest);
     }
     @Operation(summary = "Delete the Employee",description = "Delete the employee for given ID")
     @ResponseStatus(HttpStatus.NO_CONTENT)
     @DeleteMapping("/remove/{Id}")
-    public void delete(@PathVariable @Min(value = 1) int Id) {
-      employeeService.delete(Id);
+    public void delete(@PathVariable @Min(value = 1) long Id) {
+      employeeService.deleteById(Id);
     }
 }
